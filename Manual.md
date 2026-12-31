@@ -60,6 +60,8 @@ The creature list can be sorted by the name or any stat of the creatures. The so
 ### Creature Controls
 The creature controls are in a bar just below the headers. They provide actions for editing the player and creature lists, and adding creatures to the encounter.
 
+When the encounter has entries, the bar shows how many of each name are already in it. Changing the quantity in a list only affects how many will be added when you click **Add to Encounter**.
+
 #### Control Actions:
 
 * **Add to Encounter**: Adds selected players and creatures to the encounter. The number of each added corresponds to the number in the first column of the selected creatures.
