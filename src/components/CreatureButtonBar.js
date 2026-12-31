@@ -81,6 +81,14 @@ class CreatureButtonBar extends React.Component{
         RenderFunctions.table_change(this.props.creature_list, this.props.encounter);
     }
 
+    encounter_counts(){
+        const counts = new Map();
+        for (const {name} of this.props.encounter.creatures){
+            counts.set(name, (counts.get(name) || 0) + 1);
+        }
+        return Array.from(counts, ([name, count]) => `${count} × ${name}`).join(", ");
+    }
+
     render(){
         return(
             <div>
@@ -115,6 +123,11 @@ class CreatureButtonBar extends React.Component{
         			<option value="WIS">WIS</option>
         		</select>
                 <button type="button" class="button_bar_button right_float_button" onClick={() => RenderFunctions.toggle_headers(this.props.creature_list, this.props.encounter)}>{(document.getElementById("io_bar").style.display === "none") ? "\u25BD" : "\u25B3"}</button>
+                {this.props.encounter.creatures.length > 0 &&
+                    <div className="encounter_counts" role="status">
+                        <strong>In encounter</strong> {this.encounter_counts()}
+                    </div>
+                }
             </div>
         )
     }
