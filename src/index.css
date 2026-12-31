@@ -33,6 +33,16 @@ body {
   color: var(--bar-text-color);
 }
 
+.encounter_counts {
+  clear: both;
+  margin-top: 5px;
+  padding: 5px;
+  max-height: 4.5em;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  background-color: var(--table-header-color);
+}
+
 .encounter_header {
   background-color: var(--header-color);
   color: var(--header-text);
